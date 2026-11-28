@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ระบบบันทึกประวัติกำลังพล กองทัพบก</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
@@ -18,10 +18,11 @@
   --sidebar-w:256px;--topbar-h:60px;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Sarabun',sans-serif;font-size:15px;background:var(--bg-base);color:var(--text-1);min-height:100vh;display:flex;flex-direction:column;}
-#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#1a3a6b 0%,#1a6fd4 50%,#0ea5e9 100%);display:flex;align-items:center;justify-content:center;z-index:9999;}
+html{overflow-x:hidden;}
+body{font-family:'Sarabun',sans-serif;font-size:15px;background:var(--bg-base);color:var(--text-1);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;}
+#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#1a3a6b 0%,#1a6fd4 50%,#0ea5e9 100%);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-.login-box{width:380px;background:var(--bg-white);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);animation:fadeUp .4s ease;}
+.login-box{width:min(380px,calc(100vw - 32px));background:var(--bg-white);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);animation:fadeUp .4s ease;}
 .login-top{padding:32px 32px 24px;text-align:center;background:linear-gradient(135deg,#1a3a6b 0%,#1a6fd4 100%);}
 .login-emblem{width:64px;height:64px;margin:0 auto 14px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;}
 .login-title{font-size:20px;font-weight:700;color:#fff;}
@@ -58,10 +59,32 @@ body{font-family:'Sarabun',sans-serif;font-size:15px;background:var(--bg-base);c
 .si.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:3px;background:var(--blue);border-radius:0 2px 2px 0;}
 .si .ic{font-size:16px;width:20px;text-align:center;flex-shrink:0;}
 .si .badge{margin-left:auto;background:var(--accent-red);color:#fff;font-size:11px;padding:1px 7px;border-radius:10px;font-weight:700;}
-.content{flex:1;padding:24px;background:var(--bg-base);}
+.content{flex:1;min-width:0;padding:24px;background:var(--bg-base);}
 .section-page{display:none;}
 .section-page.active{display:block;animation:fadeUp .2s ease;}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.stats-grid-2{grid-template-columns:repeat(2,1fr);}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--bg-white);color:var(--text-1);font-size:20px;cursor:pointer;flex-shrink:0;transition:all .15s;}
+.menu-toggle:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-pale);}
+.sidebar-backdrop{display:none;position:fixed;inset:var(--topbar-h) 0 0 0;background:rgba(15,30,60,.45);z-index:290;backdrop-filter:blur(2px);}
+.sidebar-backdrop.open{display:block;}
+.profile-select{min-width:0;width:100%;max-width:340px;flex:1;font-weight:600;}
+.phdr-actions{display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap;}
+.double-step-box{background:var(--bg-1);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px;}
+.double-step-input-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;}
+.double-step-input-row .finput{flex:1;background:var(--bg-white);}
+.double-step-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:28px;}
+.double-step-chip{display:inline-flex;align-items:center;gap:6px;background:#fffbeb;border:1.5px solid #fcd34d;color:#b45309;border-radius:20px;padding:4px 10px;font-size:13px;font-weight:700;}
+.double-step-chip button{border:none;background:rgba(180,83,9,.12);color:#b45309;width:18px;height:18px;border-radius:50%;cursor:pointer;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1;}
+.double-step-chip button:hover{background:#ef4444;color:#fff;}
+.auto-step-toggle{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-1);border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;font-size:14px;font-weight:600;color:var(--text-1);transition:border-color .15s,background .15s;}
+.auto-step-toggle:hover{border-color:var(--blue);background:var(--blue-pale);}
+.auto-step-toggle input[type="checkbox"]{width:18px;height:18px;accent-color:var(--blue);cursor:pointer;flex-shrink:0;}
+.auto-step-banner{display:none;align-items:center;justify-content:space-between;gap:12px;background:#f0fdf4;border:1.5px solid #86efac;color:#166534;border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:16px;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);}
+.auto-step-banner.show{display:flex;}
+.auto-step-banner button{border:none;background:rgba(22,101,52,.1);color:#166534;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:15px;flex-shrink:0;}
+.salary-auto-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--blue-pale);border:1.5px solid rgba(26,111,212,.2);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--blue);font-weight:600;}
 .stat-card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow .2s,transform .2s;}
 .stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
 .stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
@@ -213,13 +236,72 @@ tbody tr:last-child td{border-bottom:none;}
 ::-webkit-scrollbar{width:6px;height:6px;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border-mid);border-radius:3px;}
+@media(max-width:1024px){
+  :root{--sidebar-w:220px;}
+  .content{padding:18px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .dg{grid-template-columns:repeat(2,1fr);}
+  .pen-grid{grid-template-columns:repeat(2,1fr);}
+  .phdr{flex-wrap:wrap;}
+}
 @media(max-width:900px){
-  .sidebar{display:none;}
-  .topbar-brand{width:auto;}
+  .menu-toggle{display:inline-flex;}
+  .sidebar{position:fixed;top:var(--topbar-h);left:0;bottom:0;width:260px;max-width:82vw;z-index:300;transform:translateX(-100%);transition:transform .24s ease;box-shadow:var(--shadow-lg);height:auto;}
+  .sidebar.open{transform:translateX(0);}
+  .topbar{padding:0 12px;gap:8px;}
+  .topbar-brand{width:auto;border-right:none;padding:0;}
+  #fbStatus{max-width:140px !important;font-size:12px !important;padding:0 4px !important;}
+  .content{padding:14px;}
   .stats-grid{grid-template-columns:repeat(2,1fr);}
   .dg{grid-template-columns:repeat(2,1fr);}
   .pen-grid{grid-template-columns:repeat(2,1fr);}
   .docs-grid{grid-template-columns:repeat(2,1fr);}
+  .fgrid3{grid-template-columns:1fr 1fr;}
+  .phdr{padding:16px;gap:14px;}
+  .phdr-actions{width:100%;}
+  .tcard-head{flex-wrap:wrap;gap:8px;}
+}
+@media(max-width:600px){
+  :root{--topbar-h:54px;}
+  .topbar{padding:0 10px;gap:6px;}
+  .brand-icon{width:32px;height:32px;font-size:16px;}
+  .brand-name{font-size:14px;}
+  .brand-ver{display:none;}
+  .hide-sm{display:none;}
+  #fbStatus{display:none !important;}
+  .admin-badge{padding:4px 8px 4px 5px;font-size:12px;gap:5px;}
+  .admin-av{width:20px;height:20px;font-size:10px;}
+  .btn-logout{padding:6px 10px;font-size:13px;}
+  .content{padding:12px 10px;}
+  .stats-grid{gap:10px;margin-bottom:14px;}
+  .stats-grid-2{grid-template-columns:1fr;}
+  .stat-card{padding:14px;}
+  .stat-icon{font-size:18px;margin-bottom:6px;}
+  .stat-val{font-size:24px;}
+  .toolbar{gap:8px;margin-bottom:12px;}
+  .search-wrap{min-width:100%;max-width:none !important;}
+  .toolbar .fsel{flex:1 1 calc(50% - 4px);min-width:0;max-width:none;}
+  .toolbar .btn{flex:1 1 auto;justify-content:center;font-size:14px;padding:8px 12px;}
+  .tcard-head{padding:12px 14px;}
+  .tcard-title{font-size:15px;flex-wrap:wrap;}
+  thead th,tbody td{padding:9px 10px;font-size:13.5px;}
+  .pg{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 14px;}
+  .overlay{padding:10px 8px;}
+  .modal{border-radius:10px;}
+  .mhead{padding:12px 14px;}
+  .mhead-title{font-size:15px;}
+  .form-body{padding:14px;max-height:76vh;}
+  .form-actions{padding:12px 14px;flex-wrap:wrap;}
+  .fgrid,.fgrid3{grid-template-columns:1fr;gap:10px;}
+  .finput,.fsel-form,.login-input,.fsel{font-size:16px;}
+  .dg,.dg3,.dg2,.pen-grid{grid-template-columns:1fr;gap:10px;}
+  .phdr{flex-direction:column;align-items:center;text-align:center;}
+  .ptags{justify-content:center;}
+  .phdr-actions{justify-content:center;}
+  .dsec{padding:14px;}
+  .double-step-input-row{flex-direction:column;align-items:stretch;}
+  .login-top{padding:24px 20px 18px;}
+  .login-body{padding:20px;}
 }
 
 .cat-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg-1);border:1.5px solid var(--border);border-radius:var(--radius);margin-bottom:6px;}
@@ -255,6 +337,7 @@ tbody tr:last-child td{border-bottom:none;}
 </div>
 
 <header class="topbar" id="topbar" style="display:none">
+  <button class="menu-toggle" id="menuToggleBtn" onclick="toggleSidebar()" aria-label="เปิดเมนู">☰</button>
   <div class="topbar-brand">
     <div class="brand-icon">⚔️</div>
     <div>
@@ -265,14 +348,15 @@ tbody tr:last-child td{border-bottom:none;}
   <div style="flex:1"></div>
   <div class="topbar-right">
     <span id="fbStatus" style="font-size:13px;font-weight:600;display:none;padding:0 8px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-    <button class="btn btn-outline btn-sm admin-only" onclick="openSettingsModal()" title="ตั้งค่า Firebase / Apps Script" style="padding:7px 12px;">⚙️ ตั้งค่า</button>
+    <button class="btn btn-outline btn-sm admin-only" onclick="openSettingsModal()" title="ตั้งค่า Firebase / Apps Script" style="padding:7px 12px;">⚙️<span class="hide-sm"> ตั้งค่า</span></button>
     <div class="admin-badge"><div class="admin-av" id="roleAv">A</div><span id="roleBadge">Admin</span></div>
-    <button class="btn-logout" onclick="doLogout()">🚪 ออกจากระบบ</button>
+    <button class="btn-logout" onclick="doLogout()" title="ออกจากระบบ">🚪<span class="hide-sm"> ออกจากระบบ</span></button>
   </div>
 </header>
 
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 <div class="app-body" id="appBody" style="display:none">
-  <aside class="sidebar">
+  <aside class="sidebar" id="appSidebar">
     <div class="sb-sec">
       <div class="sb-lbl">หน้าหลัก</div>
       <button class="si active" data-sec="personnel" onclick="navTo('personnel',this)"><span class="ic">👥</span>รายชื่อกำลังพล</button>
@@ -294,6 +378,10 @@ tbody tr:last-child td{border-bottom:none;}
   </aside>
 
   <main class="content">
+    <div class="auto-step-banner" id="autoStepBanner">
+      <span id="autoStepBannerText"></span>
+      <button type="button" onclick="document.getElementById('autoStepBanner').classList.remove('show')" title="ปิดแจ้งเตือน">✕</button>
+    </div>
 
     <!-- ===== PERSONNEL ===== -->
     <div class="section-page active" id="sec-personnel">
@@ -330,6 +418,7 @@ tbody tr:last-child td{border-bottom:none;}
           <div class="tcard-title">รายชื่อกำลังพล</div>
           <div class="tcard-tools"><span style="font-size:12px;color:var(--text-3)" id="rowCount">0 รายการ</span></div>
         </div>
+        <div class="table-wrap">
         <table>
           <thead><tr>
             <th>#</th><th>ยศ-ชื่อ-สกุล</th><th>เลขประจำตัว</th>
@@ -338,6 +427,7 @@ tbody tr:last-child td{border-bottom:none;}
           </tr></thead>
           <tbody id="personnelBody"></tbody>
         </table>
+        </div>
         <div class="pg">
           <span id="pgInfo">แสดง 0 รายการ</span>
           <div class="pg-btns">
@@ -353,7 +443,7 @@ tbody tr:last-child td{border-bottom:none;}
     <div class="section-page" id="sec-profile">
       <div class="toolbar" style="background:var(--blue-pale);border:1.5px solid rgba(26,111,212,.18);border-radius:var(--radius);padding:12px 18px;margin-bottom:16px;gap:12px;">
         <span style="font-size:14px;font-weight:700;color:var(--blue);white-space:nowrap;">👤 เลือกกำลังพล</span>
-        <select class="fsel" style="min-width:280px;font-weight:600;" id="profileSelect" onchange="onProfileSelectChange()">
+        <select class="fsel profile-select" id="profileSelect" onchange="onProfileSelectChange()">
           <option value="">-- เลือกชื่อกำลังพล --</option>
         </select>
       </div>
@@ -376,10 +466,12 @@ tbody tr:last-child td{border-bottom:none;}
       </div>
       <div class="tcard">
         <div class="tcard-head"><div class="tcard-title">หลักสูตรการศึกษา</div></div>
+        <div class="table-wrap">
         <table>
           <thead><tr><th>ชื่อกำลังพล</th><th>หลักสูตร</th><th>สถานศึกษา</th><th>ปีที่เข้า</th><th>ระยะเวลา</th><th>ผลการเรียน</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
           <tbody id="eduBody"></tbody>
         </table>
+        </div>
       </div>
     </div>
 
@@ -392,10 +484,12 @@ tbody tr:last-child td{border-bottom:none;}
       </div>
       <div class="tcard">
         <div class="tcard-head"><div class="tcard-title">ประวัติการฝึกอบรม</div></div>
+        <div class="table-wrap">
         <table>
           <thead><tr><th>ชื่อกำลังพล</th><th>หลักสูตรฝึกอบรม</th><th>หน่วยงาน/สถานที่</th><th>วันเริ่ม</th><th>วันสิ้นสุด</th><th>ชั่วโมง</th><th>ผล</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
           <tbody id="trainingBody"></tbody>
         </table>
+        </div>
       </div>
     </div>
 
@@ -408,10 +502,12 @@ tbody tr:last-child td{border-bottom:none;}
       </div>
       <div class="tcard">
         <div class="tcard-head"><div class="tcard-title">ราชการสนาม / วันทวีคูณ</div></div>
+        <div class="table-wrap">
         <table>
           <thead><tr><th>ชื่อกำลังพล</th><th>ภารกิจ</th><th>พื้นที่</th><th>วันเริ่ม</th><th>วันสิ้นสุด</th><th>ตำแหน่ง</th><th>วันทวีคูณ</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
           <tbody id="fieldBody"></tbody>
         </table>
+        </div>
       </div>
     </div>
 
@@ -423,29 +519,37 @@ tbody tr:last-child td{border-bottom:none;}
       </div>
       <div class="tcard">
         <div class="tcard-head"><div class="tcard-title">แผนเลื่อนยศ / สอบเลื่อนฐานะ</div></div>
+        <div class="table-wrap">
         <table>
           <thead><tr><th>ชื่อกำลังพล</th><th>ยศปัจจุบัน</th><th>ยศเป้าหมาย</th><th>เงื่อนไข</th><th>วันสอบ</th><th>ความพร้อม</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
           <tbody id="promotionBody"></tbody>
         </table>
+        </div>
       </div>
     </div>
 
     <!-- ===== SALARY ===== -->
     <div class="section-page" id="sec-salary">
-      <div class="stats-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="stats-grid stats-grid-2">
         <div class="stat-card sc-blue"><span class="stat-icon">💵</span><div class="stat-lbl">เงินเดือนรวมทุกคน</div><div class="stat-val" id="salaryTotal">0</div><div class="stat-sub">บาท / เดือน</div></div>
         <div class="stat-card sc-gold"><span class="stat-icon">📊</span><div class="stat-lbl">ค่าเฉลี่ยต่อคน</div><div class="stat-val" id="salaryAvg">0</div><div class="stat-sub">บาท / เดือน</div></div>
       </div>
+      <div class="salary-auto-bar" id="salaryAutoInfo">
+        <span>🔄 ปรับขั้นเงินเดือนอัตโนมัติ +0.5 ขั้น ทุกวันที่ 1 เม.ย. และ 1 ต.ค. (เริ่มรอบ 1 เม.ย. 2570)</span>
+        <span id="salaryAutoLastCycle" style="color:var(--text-2);font-weight:500;">รอบล่าสุด: รอรอบ 1 เม.ย. 2570</span>
+      </div>
       <div class="tcard">
         <div class="tcard-head"><div class="tcard-title" style="display:flex;align-items:center;gap:12px;">รายละเอียดเงินเดือน / ขั้นเงิน <button class="btn btn-outline btn-sm" onclick="exportSalaryPDF()" style="font-size:12px;padding:4px 10px;font-weight:600;">📄 ส่งออก PDF</button></div></div>
+        <div class="table-wrap">
         <table>
           <thead><tr>
             <th>ยศ-ชื่อ-สกุล</th><th>ระดับ/ขั้น</th><th>ขั้นฐาน</th>
             <th>พ.ร.ด.</th><th>พ.ส.ร.ครั้ง 1</th><th>พ.ส.ร.ครั้ง 2</th>
-            <th>พ.ส.ร.ครั้ง 3</th><th>พ.ส.ร.ครั้ง 4</th><th>สุทธิ (บาท)</th>
+            <th>พ.ส.ร.ครั้ง 3</th><th>พ.ส.ร.ครั้ง 4</th><th>สุทธิ (บาท)</th><th>บำเหน็จ 2 ขั้น</th>
           </tr></thead>
           <tbody id="salaryBody"></tbody>
         </table>
+        </div>
       </div>
     </div>
 
@@ -464,15 +568,16 @@ tbody tr:last-child td{border-bottom:none;}
     <!-- ===== DOCUMENTS ===== -->
     <div class="section-page" id="sec-documents">
       <!-- Header row with title + settings button -->
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <div class="stabs" id="docTabs" style="margin-bottom:0;"></div>
-        <div style="display:flex;gap:6px;flex-shrink:0;"><button class="btn btn-outline btn-sm admin-only" onclick="openCatSettingsModal()" title="จัดการหมวดหมู่" style="gap:6px;">🗂️ หมวดหมู่</button><button class="btn btn-outline btn-sm admin-only" onclick="openDriveSettingsModal()" title="ตั้งค่า Google Drive / Apps Script" style="gap:6px;">⚙️ ตั้งค่า Drive</button></div>
+        <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;"><button class="btn btn-outline btn-sm admin-only" onclick="openCatSettingsModal()" title="จัดการหมวดหมู่" style="gap:6px;">🗂️ หมวดหมู่</button><button class="btn btn-outline btn-sm admin-only" onclick="openDriveSettingsModal()" title="ตั้งค่า Google Drive / Apps Script" style="gap:6px;">⚙️ ตั้งค่า Drive</button></div>
       </div>
       <div class="toolbar">
-        <select class="fsel" style="min-width:200px;display:none;" id="docPersonFilter" onchange="filterDocsByPerson()">
-          <option value="">-- กำลังพลทั้งหมด --</option>
+        <select class="fsel" style="min-width:200px;flex:1;max-width:300px;" id="docPersonFilter" onchange="filterDocsByPerson()">
+          <option value="__ALL__">📁 เอกสารทั้งหมด (ทุกนาย)</option>
         </select>
         <button class="btn btn-blue admin-only" onclick="document.getElementById('fileUploadInput').click()" id="btnUpload">📎 เลือกไฟล์อัปโหลด</button>
+        <button class="btn btn-outline btn-sm" onclick="loadDocsFromDrive(true)" title="โหลดรายการเอกสารจาก Google Drive">🔄 โหลดจาก Drive</button>
         <input type="file" id="fileUploadInput" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.doc,.docx" style="display:none" onchange="handleFileUpload(event)">
       </div>
       <!-- Upload progress -->
@@ -487,7 +592,7 @@ tbody tr:last-child td{border-bottom:none;}
         <div id="uploadDetail" style="font-size:12px;color:var(--text-2);margin-top:6px;"></div>
       </div>
       <div class="tcard" style="padding:0;overflow:hidden;">
-        <div id="docsGrid"></div>
+        <div class="table-wrap" id="docsGrid"></div>
       </div>
     </div>
 
@@ -640,6 +745,25 @@ tbody tr:last-child td{border-bottom:none;}
         <div style="grid-column:1/-1">
           <label class="flabel" style="color:var(--blue);font-size:13px;">💵 เงินเดือนสุทธิ (บาท)</label>
           <input class="finput finput-calc" id="f_salary" placeholder="คำนวณอัตโนมัติ" readonly style="font-size:16px;font-weight:800;color:var(--blue);">
+        </div>
+        <div style="grid-column:1/-1">
+          <label class="flabel">🏅 บำเหน็จ 2 ขั้น (ปี พ.ศ. ที่ได้รับ)</label>
+          <div class="double-step-box">
+            <div class="double-step-input-row">
+              <input class="finput" id="f_doubleStepYearInput" type="number" min="2450" max="2700" placeholder="ระบุปี พ.ศ. เช่น 2567" onkeydown="if(event.key==='Enter'){event.preventDefault();addDoubleStepYear();}">
+              <button type="button" class="btn btn-blue btn-sm" onclick="addDoubleStepYear()">＋ เพิ่มปี</button>
+            </div>
+            <div class="double-step-chips" id="f_doubleStepList"></div>
+          </div>
+        </div>
+        <div style="grid-column:1/-1">
+          <label class="auto-step-toggle">
+            <input type="checkbox" id="f_autoStepPaused">
+            <span>⏸️ พัก/งดปรับขั้นเงินเดือนอัตโนมัติ (0.5 ขั้น ทุก 1 เม.ย. / 1 ต.ค.)</span>
+          </label>
+          <div style="font-size:12px;color:var(--text-3);margin-top:4px;padding-left:2px;">
+            ระบบจะปรับขั้น +0.5 ขั้นอัตโนมัติในรอบ 1 เม.ย. และ 1 ต.ค. (เริ่มรอบ 1 เม.ย. 2570) — ติ๊กช่องนี้หากต้องการยกเว้นเฉพาะบุคคล
+          </div>
         </div>
       </div>
     </div>
@@ -1108,6 +1232,193 @@ function calcSalary(){
   document.getElementById('f_salary').value=total>0?total.toLocaleString():'';
 }
 
+// ===================== DOUBLE STEP (บำเหน็จ 2 ขั้น) =====================
+let formDoubleStepYears = [];
+
+function getDoubleStepYears(p){
+  if(!p || !p.doubleStepYears) return [];
+  const raw = Array.isArray(p.doubleStepYears)
+    ? p.doubleStepYears
+    : (typeof p.doubleStepYears === 'object' ? Object.values(p.doubleStepYears) : []);
+  return [...new Set(raw.map(y=>String(y).trim()).filter(Boolean))].sort((a,b)=>Number(a)-Number(b));
+}
+
+function formatDoubleStepText(p){
+  const yrs = getDoubleStepYears(p);
+  return yrs.length ? yrs.map(y=>'พ.ศ. '+y).join(', ') : '—';
+}
+
+function renderFormDoubleStepYears(){
+  const box = document.getElementById('f_doubleStepList');
+  if(!box) return;
+  if(!formDoubleStepYears.length){
+    box.innerHTML = '<span style="font-size:13px;color:var(--text-3);">ยังไม่มีข้อมูลปีที่ได้รับบำเหน็จ 2 ขั้น</span>';
+    return;
+  }
+  box.innerHTML = formDoubleStepYears.map(y=>
+    `<span class="double-step-chip">🏅 พ.ศ. ${y}<button type="button" onclick="removeDoubleStepYear('${y}')" title="ลบปี พ.ศ. ${y}">✕</button></span>`
+  ).join('') + `<span style="font-size:12px;color:var(--text-2);margin-left:4px;">(รวม ${formDoubleStepYears.length} ครั้ง)</span>`;
+}
+
+function addDoubleStepYear(){
+  const inp = document.getElementById('f_doubleStepYearInput');
+  if(!inp) return;
+  const val = inp.value.trim();
+  if(!val){ alert('กรุณากรอกปี พ.ศ. เช่น 2567'); inp.focus(); return; }
+  const yr = parseInt(val, 10);
+  if(isNaN(yr) || yr < 2450 || yr > 2700){
+    alert('กรุณากรอกปี พ.ศ. 4 หลักให้ถูกต้อง (เช่น 2567)');
+    inp.focus();
+    return;
+  }
+  const yrStr = String(yr);
+  if(!formDoubleStepYears.includes(yrStr)){
+    formDoubleStepYears.push(yrStr);
+    formDoubleStepYears.sort((a,b)=>Number(a)-Number(b));
+  }
+  inp.value = '';
+  renderFormDoubleStepYears();
+}
+
+function removeDoubleStepYear(yr){
+  formDoubleStepYears = formDoubleStepYears.filter(y=>String(y)!==String(yr));
+  renderFormDoubleStepYears();
+}
+
+// ===================== AUTO STEP (+0.5 EVERY 1 APR & 1 OCT) =====================
+const AUTO_STEP_BASELINE_CYCLE = '2026-10-01'; // เริ่มนับตั้งแต่รอบ 1 เม.ย. 2570 เป็นต้นไป
+let autoStepMeta = { lastAutoStepCycle: AUTO_STEP_BASELINE_CYCLE };
+let autoStepRunning = false;
+
+function getBangkokDateISO(){
+  try{
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+  }catch(e){
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+}
+
+function formatCycleThai(cycleISO){
+  if(!cycleISO) return '—';
+  const parts = String(cycleISO).split('-').map(Number);
+  if(parts.length !== 3 || parts.some(isNaN)) return cycleISO;
+  const [y, m, d] = parts;
+  const mName = m === 4 ? 'เม.ย.' : m === 10 ? 'ต.ค.' : String(m);
+  return `${d} ${mName} ${y + 543}`;
+}
+
+function getPendingAutoStepCycles(lastCycleISO, todayISO){
+  const startAfter = lastCycleISO || AUTO_STEP_BASELINE_CYCLE;
+  const startYear = Math.max(2026, parseInt(startAfter.slice(0,4), 10) || 2026);
+  const endYear = parseInt(todayISO.slice(0,4), 10) || startYear;
+  const cycles = [];
+  for(let y = startYear; y <= endYear; y++){
+    for(const md of ['04-01', '10-01']){
+      const c = `${y}-${md}`;
+      if(c > startAfter && c <= todayISO){
+        cycles.push(c);
+      }
+    }
+  }
+  return cycles;
+}
+
+function updateSalaryAutoInfo(){
+  const el = document.getElementById('salaryAutoLastCycle');
+  if(!el) return;
+  if(autoStepMeta && autoStepMeta.lastUpdatedAt && autoStepMeta.lastAutoStepCycle){
+    el.textContent = `อัปเดตล่าสุด: รอบ ${formatCycleThai(autoStepMeta.lastAutoStepCycle)}`;
+  } else {
+    el.textContent = 'สถานะ: รอรอบ 1 เม.ย. 2570';
+  }
+}
+
+function applyAutoStepCycles(pendingCycles){
+  const updatedIds = new Set();
+  let pausedCount = 0;
+  let maxedCount = 0;
+  for(let ci = 0; ci < pendingCycles.length; ci++){
+    personnel.forEach(p=>{
+      if(p.autoStepPaused){
+        if(ci === 0) pausedCount++;
+        return;
+      }
+      if(!p.grade || !RAW_SALARY[p.grade] || p.step === undefined || p.step === '' || Number(p.step) <= 0){
+        return;
+      }
+      const steps = RAW_SALARY[p.grade];
+      const targetStep = Math.round((Number(p.step) + 0.5) * 10) / 10;
+      const nextPair = steps.find(([s])=>Number(s) === targetStep);
+      if(nextPair){
+        p.step = nextPair[0];
+        p.base = nextPair[1];
+        p.salary = p.base + (Number(p.prd)||0) + (Number(p.psr1)||0) + (Number(p.psr2)||0) + (Number(p.psr3)||0) + (Number(p.psr4)||0);
+        updatedIds.add(p.id);
+      } else if(ci === pendingCycles.length - 1){
+        maxedCount++;
+      }
+    });
+  }
+  return { updatedCount: updatedIds.size, pausedCount, maxedCount };
+}
+
+async function checkAndApplyAutoStep(){
+  updateSalaryAutoInfo();
+  if(autoStepRunning || !isAdmin() || !personnel.length || !FB.url || !FB.key) return;
+  const todayISO = getBangkokDateISO();
+  const pending = getPendingAutoStepCycles(autoStepMeta.lastAutoStepCycle, todayISO);
+  if(!pending.length) return;
+
+  autoStepRunning = true;
+  try{
+    const { updatedCount, pausedCount, maxedCount } = applyAutoStepCycles(pending);
+    const latestCycle = pending[pending.length - 1];
+    const nextMeta = {
+      ...autoStepMeta,
+      lastAutoStepCycle: latestCycle,
+      lastUpdatedAt: new Date().toISOString(),
+      lastUpdatedCount: updatedCount
+    };
+    const resp = await fetch(`${FB.url}/${FB.node}.json?auth=${FB.key}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        personnel: arrToObj(personnel),
+        meta: nextMeta
+      })
+    });
+    if(!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    autoStepMeta = nextMeta;
+    updateSalaryAutoInfo();
+    renderPersonnel();
+    renderSalary();
+    if(getSelectedPid()){
+      renderProfile();
+      renderPension();
+    }
+    const cycleNames = pending.map(formatCycleThai).join(', ');
+    const extras = [];
+    if(pausedCount > 0) extras.push(`งดปรับ ${pausedCount} นาย`);
+    if(maxedCount > 0) extras.push(`เต็มขั้น ${maxedCount} นาย`);
+    const extraTxt = extras.length ? ` (${extras.join(', ')})` : '';
+    const msg = `✅ ปรับขั้นเงินเดือนอัตโนมัติ (+0.5 ขั้น) รอบ ${cycleNames} สำเร็จ — ปรับเพิ่ม ${updatedCount} นาย${extraTxt}`;
+    const banner = document.getElementById('autoStepBanner');
+    const bannerText = document.getElementById('autoStepBannerText');
+    if(banner && bannerText){
+      bannerText.textContent = msg;
+      banner.classList.add('show');
+    }
+    showFbStatus(msg, 'green');
+  }catch(e){
+    console.warn('[autoStep] failed:', e.message);
+  }finally{
+    autoStepRunning = false;
+  }
+}
+
 // ===================== CONSTANTS =====================
 const STATUS_LABELS={s1:'ปฏิบัติหน้าที่ ณ ที่ตั้ง',s2:'ราชการสนาม ชค.953',s3:'ราชการสนาม บก.ควบคุม 2',s4:'ฝึกศึกษา',s5:'ฝึกอบรม',s6:'ราชการ',s7:'ราชการต่างหน่วย'};
 const STATUS_PILL={s1:'pill-blue',s2:'pill-red',s3:'pill-red',s4:'pill-teal',s5:'pill-teal',s6:'pill-yellow',s7:'pill-gray'};
@@ -1220,6 +1531,16 @@ async function fbLoadAll() {
     trainingData  = objToArr(d.training)   || [];
     fieldData     = objToArr(d.field)      || [];
     promotionData = objToArr(d.promotion)  || [];
+    autoStepMeta  = (d.meta && typeof d.meta === 'object')
+      ? { lastAutoStepCycle: AUTO_STEP_BASELINE_CYCLE, ...d.meta }
+      : { lastAutoStepCycle: AUTO_STEP_BASELINE_CYCLE };
+    // กู้คืนการตั้งค่า Drive จาก Firebase (ถ้าเครื่องนี้ยังไม่เคยตั้งค่าใน localStorage)
+    if(autoStepMeta.driveConfig && typeof autoStepMeta.driveConfig === 'object'){
+      const dc = autoStepMeta.driveConfig;
+      if(dc.gasUrl && !localStorage.getItem('gas_url')) localStorage.setItem('gas_url', dc.gasUrl);
+      if(dc.folderId && !localStorage.getItem('drive_folder_id')) localStorage.setItem('drive_folder_id', dc.folderId);
+      if(dc.folderUrl && !localStorage.getItem('drive_folder_url')) localStorage.setItem('drive_folder_url', dc.folderUrl);
+    }
     // docsData จาก Firebase เก็บเฉพาะ metadata (ไม่มี localData)
     const fbDocs  = objToArr(d.documents)  || [];
     // Merge: รักษา localData ที่มีอยู่แล้วในหน่วยความจำ
@@ -1233,16 +1554,22 @@ async function fbLoadAll() {
     nextEduId      = eduData.length      > 0 ? Math.max(...eduData.map(e=>Number(e.id)||0))         + 1 : 1;
     nextFieldId    = fieldData.length    > 0 ? Math.max(...fieldData.map(f=>Number(f.id)||0))       + 1 : 1;
 
+    populateSelects();
     renderPersonnel(); renderEdu(); renderTraining(); renderField();
-    renderPromotion(); renderSalary(); renderDocs('all'); populateSelects();
+    renderPromotion(); renderSalary();
     if(getSelectedPid()) onProfileSelectChange();
+    else renderDocs(currentDocFilter || 'all');
     rebuildDocTabs();
+    // ตรวจสอบและปรับขั้นอัตโนมัติ +0.5 ขั้น รอบ 1 เม.ย. / 1 ต.ค. (เฉพาะ Admin)
+    await checkAndApplyAutoStep();
     // โหลดรูปจาก Firebase แทน localStorage เพื่อให้ทุกเครื่องเห็นรูปเดียวกัน
     loadAllPhotosFromFirebase().then(()=>{
       renderPersonnel();
       renderProfile();
     });
-    showFbStatus(`✅ ซิงค์สำเร็จ — กำลังพล ${personnel.length} นาย`, 'green');
+    if(!document.getElementById('autoStepBanner')?.classList.contains('show')){
+      showFbStatus(`✅ ซิงค์สำเร็จ — กำลังพล ${personnel.length} นาย`, 'green');
+    }
   } catch(e) {
     showFbStatus('❌ ' + e.message, 'red');
   }
@@ -1266,7 +1593,8 @@ async function fbSyncAll() {
       training:   arrToObj(trainingData),
       field:      arrToObj(fieldData),
       promotion:  arrToObj(promotionData),
-      documents:  arrToObj(docsData)
+      documents:  arrToObj(docsData),
+      meta:       autoStepMeta
     };
     const resp = await fetch(`${FB.url}/${FB.node}.json?auth=${FB.key}`, {
       method: 'PUT',
@@ -1310,11 +1638,12 @@ function arrToObj(arr) {
   if (!arr || !arr.length) return {};
   const o = {};
   arr.forEach(item => {
-    if(item && item.id !== undefined) {
+    if(item && item.id !== undefined && item.id !== null) {
       const clean = Object.assign({}, item);
       delete clean.localData; // base64 docs — ใหญ่เกิน Firebase
       delete clean.photo;     // base64 รูปกำลังพล — เก็บใน localStorage แทน
-      o['id_' + item.id] = clean;
+      const safeKey = 'id_' + String(item.id).replace(/[.#$\[\]\/]/g, '_');
+      o[safeKey] = clean;
     }
   });
   return o;
@@ -1530,6 +1859,7 @@ function exportProfilePDF(pid) {
         <div class="sal-card"><div class="lbl">พ.ส.ร. ครั้งที่ 3</div><div class="val">${(p.psr3||0).toLocaleString()} บาท</div></div>
         <div class="sal-card"><div class="lbl">พ.ส.ร. ครั้งที่ 4</div><div class="val">${(p.psr4||0).toLocaleString()} บาท</div></div>
         <div class="sal-card" style="border-color:#a7f3d0;background:#f0fdf4;"><div class="lbl">เงินเดือนสุทธิ</div><div class="val green" style="font-size:14pt;">${(p.salary||0).toLocaleString()} บาท</div></div>
+        <div class="sal-card" style="grid-column:1/-1;border-color:#fde68a;background:#fffbeb;"><div class="lbl">บำเหน็จ 2 ขั้น (${getDoubleStepYears(p).length} ครั้ง)</div><div class="val" style="color:#b45309;">${formatDoubleStepText(p)}</div></div>
       </div>
     </div>
 
@@ -1677,16 +2007,16 @@ function exportSalaryPDF(){
   if(!data.length){ alert('ไม่มีข้อมูลเงินเดือน'); return; }
   const rows = data.map((p,i)=>{
     const psrSum=(p.psr1||0)+(p.psr2||0)+(p.psr3||0)+(p.psr4||0);
-    return `<tr><td style="text-align:center">${i+1}</td><td>${p.rank} ${p.fname} ${p.lname}</td><td>${p.grade?GRADE_LABELS[p.grade]:'—'} / ${p.step||'—'}</td><td style="text-align:right">${(p.base||0).toLocaleString()}</td><td style="text-align:right">${(p.prd||0).toLocaleString()}</td><td style="text-align:right">${(p.psr1||0).toLocaleString()}</td><td style="text-align:right">${(p.psr2||0).toLocaleString()}</td><td style="text-align:right">${(p.psr3||0).toLocaleString()}</td><td style="text-align:right">${(p.psr4||0).toLocaleString()}</td><td style="text-align:right;font-weight:700;color:#1a6fd4">${(p.salary||0).toLocaleString()}</td></tr>`;
+    return `<tr><td style="text-align:center">${i+1}</td><td>${p.rank} ${p.fname} ${p.lname}</td><td>${p.grade?GRADE_LABELS[p.grade]:'—'} / ${p.step||'—'}</td><td style="text-align:right">${(p.base||0).toLocaleString()}</td><td style="text-align:right">${(p.prd||0).toLocaleString()}</td><td style="text-align:right">${(p.psr1||0).toLocaleString()}</td><td style="text-align:right">${(p.psr2||0).toLocaleString()}</td><td style="text-align:right">${(p.psr3||0).toLocaleString()}</td><td style="text-align:right">${(p.psr4||0).toLocaleString()}</td><td style="text-align:right;font-weight:700;color:#1a6fd4">${(p.salary||0).toLocaleString()}</td><td>${formatDoubleStepText(p)}</td></tr>`;
   }).join('');
   const totalSalary=data.reduce((a,p)=>a+(p.salary||0),0);
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><style>${PDF_STYLE}@page{size:A4 landscape;margin:8mm;}</style></head><body>
     <h2>รายละเอียดเงินเดือน / ขั้นเงิน</h2>
     <div class="sub">ระบบบันทึกประวัติกำลังพล กองทัพบก • พิมพ์เมื่อ: ${pdfDateNow()}</div>
     <div class="line"></div>${getPersonBar(pid)}
-    <table><thead><tr><th>ที่</th><th>ยศ ชื่อ-สกุล</th><th>ระดับ/ขั้น</th><th style="text-align:right">ขั้นฐาน</th><th style="text-align:right">พ.ร.ด.</th><th style="text-align:right">พ.ส.ร.1</th><th style="text-align:right">พ.ส.ร.2</th><th style="text-align:right">พ.ส.ร.3</th><th style="text-align:right">พ.ส.ร.4</th><th style="text-align:right">สุทธิ (บาท)</th></tr></thead>
+    <table><thead><tr><th>ที่</th><th>ยศ ชื่อ-สกุล</th><th>ระดับ/ขั้น</th><th style="text-align:right">ขั้นฐาน</th><th style="text-align:right">พ.ร.ด.</th><th style="text-align:right">พ.ส.ร.1</th><th style="text-align:right">พ.ส.ร.2</th><th style="text-align:right">พ.ส.ร.3</th><th style="text-align:right">พ.ส.ร.4</th><th style="text-align:right">สุทธิ (บาท)</th><th>บำเหน็จ 2 ขั้น</th></tr></thead>
     <tbody>${rows}
-    <tr style="background:#e8f4fd;font-weight:700"><td colspan="9" style="text-align:right;padding-right:8px;color:#555;">รวมเงินเดือนทั้งหมด</td><td style="text-align:right;color:#1a6fd4;">${totalSalary.toLocaleString()} บาท</td></tr>
+    <tr style="background:#e8f4fd;font-weight:700"><td colspan="9" style="text-align:right;padding-right:8px;color:#555;">รวมเงินเดือนทั้งหมด</td><td style="text-align:right;color:#1a6fd4;">${totalSalary.toLocaleString()} บาท</td><td></td></tr>
     </tbody></table>
     <div class="footer"><span>จำนวนกำลังพล ${data.length} นาย</span><span>ระบบบันทึกประวัติกำลังพล กองทัพบก</span></div>
   </body></html>`;
@@ -1864,6 +2194,7 @@ function exportAllPDF(pid){
       <div class="info-card"><div class="lbl">พ.ร.ด.</div><div class="val">${(p.prd||0).toLocaleString()}</div></div>
       <div class="info-card"><div class="lbl">รวม พ.ส.ร.</div><div class="val">${psrSum.toLocaleString()}</div></div>
       <div class="info-card" style="grid-column:1/-1"><div class="lbl">เงินเดือนสุทธิรวม</div><div class="val green" style="font-size:15pt;">${(p.salary||0).toLocaleString()} บาท</div></div>
+      <div class="info-card" style="grid-column:1/-1;border-color:#fde68a;background:#fffbeb;"><div class="lbl">บำเหน็จ 2 ขั้น (${getDoubleStepYears(p).length} ครั้ง)</div><div class="val" style="color:#b45309;">${formatDoubleStepText(p)}</div></div>
     </div>
 
     <!-- ========== หลักสูตรการศึกษา ========== -->
@@ -2115,8 +2446,10 @@ function onProfileSelectChange(){
   renderPromotion();
   renderSalary();
   renderPension();
+  const docSel = document.getElementById('docPersonFilter');
+  if(docSel) docSel.value = pid ? String(pid) : '__ALL__';
   const curCat = currentDocFilter||'all';
-  renderDocs(curCat, pid ? parseInt(pid) : null);
+  renderDocs(curCat, pid || '__ALL__');
 }
 
 function refreshAllDataViews(){
@@ -2133,6 +2466,15 @@ function refreshAllDataViews(){
 }
 
 
+function toggleSidebar(force){
+  const sb = document.getElementById('appSidebar');
+  const bd = document.getElementById('sidebarBackdrop');
+  if(!sb || !bd) return;
+  const open = force !== undefined ? force : !sb.classList.contains('open');
+  sb.classList.toggle('open', open);
+  bd.classList.toggle('open', open);
+}
+
 function navTo(sec, el){
   document.querySelectorAll('.section-page').forEach(s=>s.classList.remove('active'));
   const s=document.getElementById('sec-'+sec);
@@ -2144,6 +2486,7 @@ function navTo(sec, el){
     const btn = document.querySelector('.si[data-sec="'+sec+'"]');
     if(btn) btn.classList.add('active');
   }
+  toggleSidebar(false);
   // บันทึกหน้าปัจจุบันไว้สำหรับ refresh
   sessionStorage.setItem('aps_active_sec', sec);
 }
@@ -2173,12 +2516,12 @@ function initApp(){
   }
 }
 function populateSelects(){
-  const curPid = getSelectedPid();
+  const curPid = getSelectedPid() || sessionStorage.getItem('aps_selected_pid') || '';
   const opts=personnel.map(p=>`<option value="${p.id}">${p.rank} ${p.fname} ${p.lname}</option>`).join('');
   document.getElementById('profileSelect').innerHTML='<option value="">-- เลือกกำลังพล --</option>'+opts;
   document.getElementById('pensionSelect').innerHTML='<option value="">-- เลือกกำลังพล --</option>'+opts;
   document.getElementById('t_pid').innerHTML='<option value="">-- เลือกกำลังพล --</option>'+opts;
-  if(curPid){
+  if(curPid && personnel.some(p=>String(p.id)===String(curPid))){
     document.getElementById('profileSelect').value = curPid;
     const penSel = document.getElementById('pensionSelect');
     if(penSel) penSel.value = curPid;
@@ -2300,6 +2643,10 @@ function openAddModal(){
   document.getElementById('f_base').value='';
   document.getElementById('f_salary').value='';
   document.getElementById('f_step').innerHTML='<option value="">-- เลือกขั้น --</option>';
+  formDoubleStepYears=[];
+  const dsInp=document.getElementById('f_doubleStepYearInput');if(dsInp) dsInp.value='';
+  renderFormDoubleStepYears();
+  const asp=document.getElementById('f_autoStepPaused');if(asp) asp.checked=false;
   document.getElementById('addModal').classList.add('open');
 }
 
@@ -2319,6 +2666,10 @@ function openEditModal(id){
   updateStepOptions();
   document.getElementById('f_step').value=p.step!==undefined?p.step:'';
   calcSalary();
+  formDoubleStepYears=getDoubleStepYears(p);
+  const dsInp=document.getElementById('f_doubleStepYearInput');if(dsInp) dsInp.value='';
+  renderFormDoubleStepYears();
+  const asp=document.getElementById('f_autoStepPaused');if(asp) asp.checked=Boolean(p.autoStepPaused);
   document.getElementById('addModal').classList.add('open');
 }
 
@@ -2328,6 +2679,17 @@ function savePersonnel(){
   const lname=document.getElementById('f_lname').value.trim();
   const idno=document.getElementById('f_idno').value.trim();
   if(!fname||!lname||!idno){alert('กรุณากรอก ชื่อ, สกุล และเลขประจำตัว');return;}
+  const dsInp=document.getElementById('f_doubleStepYearInput');
+  if(dsInp && dsInp.value.trim()){
+    const yr=parseInt(dsInp.value.trim(),10);
+    if(isNaN(yr)||yr<2450||yr>2700){alert('กรุณากรอกปี พ.ศ. บำเหน็จ 2 ขั้น 4 หลักให้ถูกต้อง (เช่น 2567)');dsInp.focus();return;}
+    const yrStr=String(yr);
+    if(!formDoubleStepYears.includes(yrStr)){
+      formDoubleStepYears.push(yrStr);
+      formDoubleStepYears.sort((a,b)=>Number(a)-Number(b));
+    }
+    dsInp.value='';
+  }
   const grade=document.getElementById('f_grade').value;
   const stepVal=document.getElementById('f_step').value;
   let base=0;
@@ -2350,7 +2712,9 @@ function savePersonnel(){
     company:document.getElementById('f_company').value,branch:document.getElementById('f_branch').value,
     start:document.getElementById('f_start').value.trim(),status:document.getElementById('f_status').value,
     dob:document.getElementById('f_dob').value.trim(),grade,
-    step:stepVal!==''?parseFloat(stepVal):0,base,prd,psr1,psr2,psr3,psr4,salary
+    step:stepVal!==''?parseFloat(stepVal):0,base,prd,psr1,psr2,psr3,psr4,salary,
+    doubleStepYears:[...formDoubleStepYears],
+    autoStepPaused:Boolean(document.getElementById('f_autoStepPaused')?.checked)
   };
   if(editId){
     const idx=personnel.findIndex(p=>p.id==editId);
@@ -2561,20 +2925,31 @@ function renderPromotion(){
 
 // ===================== SALARY =====================
 function renderSalary(){
+  updateSalaryAutoInfo();
   const pid = getSelectedPid();
   const el = document.getElementById('salaryBody');
-  if(!pid){ el.innerHTML='<tr><td colspan="9">'+noSelectHTML()+'</td></tr>'; return; }
+  if(!pid){ el.innerHTML='<tr><td colspan="10">'+noSelectHTML()+'</td></tr>'; return; }
   const list = personnel.filter(p=>String(p.id)===String(pid));
-  if(!list.length){ el.innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--text-3);padding:32px;">ไม่พบข้อมูล</td></tr>'; return; }
-  el.innerHTML=list.map(p=>`
+  if(!list.length){ el.innerHTML='<tr><td colspan="10" style="text-align:center;color:var(--text-3);padding:32px;">ไม่พบข้อมูล</td></tr>'; return; }
+  el.innerHTML=list.map(p=>{
+    const dsYears = getDoubleStepYears(p);
+    const dsHtml = dsYears.length
+      ? `<div style="display:flex;flex-wrap:wrap;gap:4px;">${dsYears.map(y=>`<span class="pill pill-yellow" style="font-size:12px;padding:2px 8px;">🏅 พ.ศ. ${y}</span>`).join('')}</div>`
+      : '<span style="color:var(--text-3)">—</span>';
+    const pauseBadge = p.autoStepPaused
+      ? '<div style="margin-top:3px;"><span class="pill pill-gray" style="font-size:11px;padding:1px 7px;">⏸️ งดปรับอัตโนมัติ</span></div>'
+      : '';
+    return `
     <tr>
       <td style="font-weight:600;">${p.rank} ${p.fname} ${p.lname}</td>
-      <td>${p.grade?GRADE_LABELS[p.grade]:'-'} / ${p.step}</td>
+      <td>${p.grade?GRADE_LABELS[p.grade]:'-'} / ${p.step}${pauseBadge}</td>
       <td>${(p.base||0).toLocaleString()}</td><td>${(p.prd||0).toLocaleString()}</td>
       <td>${(p.psr1||0).toLocaleString()}</td><td>${(p.psr2||0).toLocaleString()}</td>
       <td>${(p.psr3||0).toLocaleString()}</td><td>${(p.psr4||0).toLocaleString()}</td>
       <td style="font-weight:800;color:var(--blue)">${(p.salary||0).toLocaleString()}</td>
-    </tr>`).join('');
+      <td>${dsHtml}</td>
+    </tr>`;
+  }).join('');
   updateStats();
 }
 
@@ -2583,6 +2958,7 @@ function renderProfile(){
   const pid = getSelectedPid();
   const p = pid ? personnel.find(x=>String(x.id)===String(pid)) : null;
   if(!p){document.getElementById('profileContent').innerHTML='<div style="padding:48px;text-align:center;color:var(--text-3);font-size:15px;">เลือกกำลังพลเพื่อดูประวัติ</div>';return;}
+  const dsYears = getDoubleStepYears(p);
   document.getElementById('profileContent').innerHTML=`
     <div class="tcard" style="padding:0;overflow:hidden;">
     <div class="phdr">
@@ -2596,7 +2972,7 @@ function renderProfile(){
           ${p.photo ? `<button class="del" onclick="deletePersonnelPhoto(${p.id})">🗑️ ลบ</button>` : ''}
         </div>`:''}
       </div>
-      <div style="flex:1">
+      <div style="flex:1;min-width:0;">
         <div class="pname">${p.rank} ${p.fname} ${p.lname}</div>
         <div class="ptags">
           <span class="ptag">🏢 ${p.unit}</span><span class="ptag">📌 ${p.pos}</span>
@@ -2604,7 +2980,7 @@ function renderProfile(){
           <span class="pill ${STATUS_PILL[p.status]||'pill-blue'}" style="padding:4px 12px"><span class="pill-dot"></span>${STATUS_LABELS[p.status]||p.status}</span>
         </div>
       </div>
-      <div style="display:flex;gap:7px;flex-shrink:0">
+      <div class="phdr-actions">
         ${isAdmin()?`<button class="btn btn-blue btn-sm" onclick="openEditModal(${p.id})">✏️ แก้ไข</button>`:''}
         <button class="btn btn-outline btn-sm" onclick="exportProfilePDF(${p.id})">📄 ส่งออก PDF</button>
         <button class="btn btn-sm" style="background:#e2e8f0;color:#4a5568;border:1.5px solid #cbd5e0;" onclick="exportAllPDF(${p.id})">📦 ส่งออกข้อมูลทั้งหมด PDF</button>
@@ -2646,6 +3022,16 @@ function renderProfile(){
         <div><div class="di-label">พ.ส.ร. ครั้งที่ 3</div><div class="di-val">${(p.psr3||0).toLocaleString()} บาท</div></div>
         <div><div class="di-label">พ.ส.ร. ครั้งที่ 4</div><div class="di-val">${(p.psr4||0).toLocaleString()} บาท</div></div>
         <div><div class="di-label">เงินเดือนสุทธิ</div><div class="di-val" style="color:var(--accent-green);font-size:18px;font-weight:800">${(p.salary||0).toLocaleString()} บาท</div></div>
+        <div style="grid-column:1/-1">
+          <div class="di-label">บำเหน็จ 2 ขั้น (${dsYears.length > 0 ? `ได้รับ ${dsYears.length} ครั้ง` : 'ปี พ.ศ. ที่ได้รับ'})</div>
+          <div class="di-val">${dsYears.length ? dsYears.map(y=>`<span class="pill pill-yellow" style="margin:2px 6px 2px 0;">🏅 พ.ศ. ${y}</span>`).join('') : '—'}</div>
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="di-label">การปรับขั้นเงินเดือนอัตโนมัติ (1 เม.ย. / 1 ต.ค.)</div>
+          <div class="di-val">${p.autoStepPaused
+            ? '<span class="pill pill-gray">⏸️ พัก/งดปรับขั้นอัตโนมัติ</span>'
+            : '<span class="pill pill-blue">🔄 ปรับอัตโนมัติ +0.5 ขั้น (เริ่มรอบ 1 เม.ย. 2570)</span>'}</div>
+        </div>
       </div>
     </div>
     </div>`;
@@ -2698,7 +3084,7 @@ function renderPensionEmpty(){
           <div><div class="di-label">พ.ส.ร. ครั้งที่ 2</div><div class="di-val">${empty}</div></div>
           <div><div class="di-label">พ.ส.ร. ครั้งที่ 3</div><div class="di-val">${empty}</div></div>
           <div><div class="di-label">พ.ส.ร. ครั้งที่ 4</div><div class="di-val">${empty}</div></div>
-          <div style="grid-column:1/-1;border-top:2px solid var(--blue-pale);padding-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+          <div class="dg" style="grid-column:1/-1;border-top:2px solid var(--blue-pale);padding-top:10px;">
             <div><div class="di-label">รวม พ.ส.ร. ทั้งหมด</div><div class="di-val">${empty}</div></div>
             <div><div class="di-label" style="color:var(--blue);font-weight:700">เงินเดือนสุทธิรวม</div><div class="di-val">${empty}</div></div>
           </div>
@@ -2854,7 +3240,7 @@ function renderPension(){
         <div class="dsec-title">ราชการสนาม / วันทวีคูณแต่ละครั้ง</div>
         ${fieldData.filter(f=>f.pid===p.id).length===0
           ? `<div style="color:var(--text-3);font-size:13px;">ยังไม่มีข้อมูลราชการสนาม</div>`
-          : `<table style="font-size:13px;">
+          : `<div class="table-wrap"><table style="font-size:13px;">
               <thead><tr>
                 <th>ภารกิจ</th><th>พื้นที่</th><th>วันเริ่ม</th><th>วันสิ้นสุด</th><th>วันทวีคูณ</th>
               </tr></thead>
@@ -2870,7 +3256,7 @@ function renderPension(){
                   <td style="color:var(--accent-teal)">${formatDouble(totalDoubleDays)}</td>
                 </tr>
               </tbody>
-            </table>`}
+            </table></div>`}
       </div>
       <div class="dsec" style="border:none">
         <div class="dsec-title">สิทธิ์ที่ได้รับ</div>
@@ -2898,25 +3284,64 @@ function changeDocCat(docId, selectEl) {
   autoSave('documents');
 }
 
+// เปลี่ยนเจ้าของเอกสาร + บันทึก Firebase ทันที
+function changeDocPerson(docId, selectEl) {
+  var x = docsData.find(function(i){ return String(i.id) === String(docId); });
+  if (!x) return;
+  var val = selectEl.value;
+  if (!val || val === '0') {
+    x.pid = 0;
+    x.person = 'ส่วนกลาง';
+  } else {
+    var p = personnel.find(function(item){ return String(item.id) === String(val); });
+    x.pid = p ? p.id : val;
+    x.person = p ? (p.rank + ' ' + p.fname + ' ' + p.lname) : '—';
+  }
+  var badge = document.getElementById('perssaved-' + docId);
+  if (badge) {
+    badge.style.opacity = '1';
+    setTimeout(function(){ badge.style.opacity = '0'; }, 2000);
+  }
+  autoSave('documents');
+}
+
+function getEffectiveDocPid(pidFilter){
+  if(pidFilter !== undefined) return pidFilter;
+  const df = document.getElementById('docPersonFilter');
+  if(df && df.value) return df.value;
+  return getSelectedPid() || '__ALL__';
+}
+
+function showAllDocsView(){
+  currentDocFilter = 'all';
+  document.querySelectorAll('.stab').forEach((b,idx)=>b.classList.toggle('active', idx===0));
+  const df = document.getElementById('docPersonFilter');
+  if(df) df.value = '__ALL__';
+  renderDocs('all', '__ALL__');
+}
+
 function filterDocs(cat,el){
-  currentDocFilter=cat;
+  currentDocFilter=cat||'all';
   document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
   if(el) el.classList.add('active');
-  const pid = getSelectedPid();
-  renderDocs(cat, pid ? parseInt(pid) : null);
+  renderDocs(currentDocFilter, getEffectiveDocPid());
 }
 function renderDocs(cat, pidFilter){
-  const pid = pidFilter !== undefined ? pidFilter : (getSelectedPid() ? parseInt(getSelectedPid()) : null);
+  const activeCat = cat || currentDocFilter || 'all';
+  const pid = getEffectiveDocPid(pidFilter);
   const el = document.getElementById('docsGrid');
-  if(!pid){ el.innerHTML=noSelectHTML('เลือกชื่อกำลังพลที่แถบด้านบนเพื่อดูเอกสาร'); return; }
-  const filtered=(cat==='all'?docsData:docsData.filter(d=>d.cat===cat))
-    .filter(d=>!pid||String(d.pid)===String(pid)||d.pid===0);
+  const showAll = !pid || pid === '__ALL__';
+  const isUnassignedDoc = d => d.pid === undefined || d.pid === null || d.pid === '' || String(d.pid) === '0';
+  const filtered=(activeCat==='all'?docsData:docsData.filter(d=>d.cat===activeCat))
+    .filter(d=>showAll || String(d.pid)===String(pid) || isUnassignedDoc(d));
   const cats=getCatsObj();
   if(!filtered.length){
+    const hasOtherDocs = docsData.length > 0;
     el.innerHTML=`<div style="text-align:center;padding:56px 20px;color:var(--text-3);">
       <div style="font-size:36px;margin-bottom:12px">📁</div>
-      <div style="font-size:15px;font-weight:600;margin-bottom:6px">ยังไม่มีเอกสาร</div>
-      <div style="font-size:13px;">กดปุ่ม <b>📎 เลือกไฟล์อัปโหลด</b> เพื่อเพิ่มเอกสาร</div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:6px">${hasOtherDocs ? 'ไม่พบเอกสารที่ตรงกับตัวกรองนี้' : 'ยังไม่มีเอกสาร'}</div>
+      <div style="font-size:13px;margin-bottom:14px;">${hasOtherDocs ? `มีเอกสารในระบบทั้งหมด ${docsData.length} ไฟล์ (อาจอยู่ในหมวดหมู่หรือรายชื่ออื่น)` : 'กดปุ่ม <b>📎 เลือกไฟล์อัปโหลด</b> เพื่อเพิ่มเอกสาร หรือ <b>🔄 โหลดจาก Drive</b>'}</div>
+      ${hasOtherDocs ? `<button class="btn btn-outline btn-sm" onclick="showAllDocsView()">📂 แสดงเอกสารทั้งหมด (${docsData.length} ไฟล์)</button>` : ''}
     </div>`;
     return;
   }
@@ -2951,12 +3376,24 @@ function renderDocs(cat, pidFilter){
     const catOpts = Object.entries(cats).map(([k,v])=>
       `<option value="${k}" ${d.cat===k?'selected':''}>${v}</option>`
     ).join('');
+    // กำลังพล dropdown
+    const docPidVal = isUnassignedDoc(d) ? '0' : String(d.pid);
+    const personOpts = `<option value="0" ${docPidVal==='0'?'selected':''}>ส่วนกลาง (ทุกคน)</option>` +
+      personnel.map(p=>`<option value="${p.id}" ${docPidVal===String(p.id)?'selected':''}>${p.rank} ${p.fname} ${p.lname}</option>`).join('');
     return `<tr>
       <td class="td-num">${i+1}</td>
       <td class="td-ico">${thumb}</td>
       <td style="min-width:180px;max-width:280px;">
         <div style="font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${d.name}">${d.name}</div>
         <div style="font-size:11px;color:var(--text-3);">${d.size||'—'}</div>
+      </td>
+      <td>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <select class="fsel" style="font-size:12px;padding:3px 6px;height:28px;max-width:170px;" onchange="changeDocPerson('${d.id}', this)" ${isAdmin()?'':'disabled'}>
+            ${personOpts}
+          </select>
+          <span id="perssaved-${d.id}" style="font-size:11px;color:var(--accent-green);font-weight:700;opacity:0;transition:opacity .4s;">✓</span>
+        </div>
       </td>
       <td style="color:var(--text-2);font-size:12.5px;">${d.date||'—'}</td>
       <td>
@@ -2980,7 +3417,7 @@ function renderDocs(cat, pidFilter){
   }).join('');
   el.innerHTML=`<table class="doc-table">
     <thead><tr>
-      <th>ที่</th><th></th><th>ชื่อไฟล์</th><th>วันที่</th><th>หมวดหมู่</th><th>ไฟล์</th><th>สถานะ</th><th>ลบ</th>
+      <th>ที่</th><th></th><th>ชื่อไฟล์</th><th>กำลังพล</th><th>วันที่</th><th>หมวดหมู่</th><th>ไฟล์</th><th>สถานะ</th><th>ลบ</th>
     </tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
@@ -3211,7 +3648,11 @@ function populateAllModalSelects(){
   });
   // Doc person filter
   const df=document.getElementById('docPersonFilter');
-  if(df) df.innerHTML='<option value="">-- กำลังพลทั้งหมด --</option>'+opts;
+  if(df){
+    const curDf = df.value || getSelectedPid() || '__ALL__';
+    df.innerHTML='<option value="__ALL__">📁 เอกสารทั้งหมด (ทุกนาย)</option>'+opts;
+    df.value = (curDf !== '__ALL__' && personnel.some(p=>String(p.id)===String(curDf))) ? String(curDf) : '__ALL__';
+  }
 }
 
 // ===================== FILE UPLOAD TO DRIVE =====================
@@ -3226,17 +3667,28 @@ function openDriveSettingsModal(){
   document.getElementById('driveSettingsModal').classList.add('open');
 }
 
-function saveDriveSettings(){
+async function saveDriveSettings(){
   const gasUrl    = document.getElementById('drv_gasUrl').value.trim();
   const folderId  = document.getElementById('drv_folderId').value.trim();
   const folderUrl = document.getElementById('drv_folderUrl').value.trim();
   // sync gas_url ไปด้วย (ใช้ช่องเดียวกับ Firebase settings)
-  if(gasUrl){ localStorage.setItem('gas_url', gasUrl); }
+  if(gasUrl){ localStorage.setItem('gas_url', gasUrl); } else { localStorage.removeItem('gas_url'); }
   if(folderId)  localStorage.setItem('drive_folder_id',  folderId);
   if(folderUrl) localStorage.setItem('drive_folder_url', folderUrl);
   DRIVE_FOLDER_ID = folderId;
+  autoStepMeta.driveConfig = { gasUrl, folderId, folderUrl };
+  if(FB.url && FB.key){
+    try{
+      await fetch(`${FB.url}/${FB.node}/meta/driveConfig.json?auth=${FB.key}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(autoStepMeta.driveConfig)
+      });
+    }catch(e){ console.warn('saveDriveSettings meta warn:', e); }
+  }
   closeModal('driveSettingsModal');
   showFbStatus('💾 บันทึกการตั้งค่า Drive แล้ว','green');
+  if(gasUrl) loadDocsFromDrive();
 }
 
 async function testDriveConnection(){
@@ -3259,8 +3711,9 @@ async function testDriveConnection(){
 }
 
 function filterDocsByPerson(){
-  const pid = getSelectedPid();
-  renderDocs(currentDocFilter, pid ? parseInt(pid) : null);
+  const df = document.getElementById('docPersonFilter');
+  const val = df ? df.value : '__ALL__';
+  renderDocs(currentDocFilter || 'all', val || '__ALL__');
 }
 
 // ===================== GOOGLE DRIVE via APPS SCRIPT =====================
@@ -3388,11 +3841,14 @@ async function uploadSingleFile(file, idx, total){
   }
 
   const fileId = result.fileId || '';
+  const dfVal = document.getElementById('docPersonFilter')?.value;
+  const activePidRaw = (dfVal && dfVal !== '__ALL__') ? dfVal : getSelectedPid();
+  const selPerson = activePidRaw ? personnel.find(p=>String(p.id)===String(activePidRaw)) : null;
   return {
-    id:          fileId || (Date.now()+Math.random()),
-    pid:         0,
+    id:          fileId || ('doc_' + Date.now() + '_' + Math.floor(Math.random()*10000)),
+    pid:         selPerson ? selPerson.id : 0,
+    person:      selPerson ? `${selPerson.rank} ${selPerson.fname} ${selPerson.lname}` : 'ส่วนกลาง',
     name:        result.fileName || file.name,
-    person:      '—',
     date:        new Date().toLocaleDateString('th-TH'),
     type, cat:   type==='img'?'photo':'order',
     size:        result.size ? (result.size/1024).toFixed(1)+' KB' : (file.size/1024).toFixed(1)+' KB',
@@ -3423,7 +3879,7 @@ async function handleFileUpload(event){
   for(let i=0; i<files.length; i++){
     try{
       const doc = await uploadSingleFile(files[i], i, files.length);
-      const existIdx = docsData.findIndex(d=>d.name===doc.name);
+      const existIdx = docsData.findIndex(d=>(doc.fileId && String(d.fileId)===String(doc.fileId)) || (d.name===doc.name && String(d.pid)===String(doc.pid)));
       if(existIdx>=0) docsData[existIdx]=doc; else docsData.push(doc);
       successCount++;
     } catch(e){
@@ -3458,9 +3914,14 @@ async function handleFileUpload(event){
 }
 
 // โหลดรายการไฟล์จาก Drive ผ่าน Apps Script
-async function loadDocsFromDrive(){
+async function loadDocsFromDrive(isManual){
   const gasUrl = getGasUrl();
-  if(!gasUrl) return;
+  if(!gasUrl){
+    if(isManual){
+      alert('⚠️ ยังไม่ได้ตั้งค่า Apps Script URL\n\nกด ⚙️ ตั้งค่า Drive แล้วกรอก Web App URL ก่อนโหลดรายการจาก Google Drive');
+    }
+    return;
+  }
   showFbStatus('🔄 กำลังโหลดรายการไฟล์จาก Drive...','blue');
   try{
     const result = await gasGet('listFiles', { subFolder:'APS_Documents' });
@@ -3492,7 +3953,8 @@ async function loadDocsFromDrive(){
         existing.downloadUrl = f.driveUrl   || existing.downloadUrl;
       }
     });
-    renderDocs(currentDocFilter);
+    renderDocs(currentDocFilter || 'all', getEffectiveDocPid());
+    if(added > 0 && isAdmin()) autoSave('documents');
     showFbStatus(files.length>0
       ? `✅ Drive: ${files.length} ไฟล์${added>0?' (เพิ่มใหม่ '+added+')':''}`
       : '📁 Drive: ยังไม่มีไฟล์ใน APS_Documents', 'green');
