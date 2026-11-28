@@ -1115,8 +1115,8 @@ tbody tr:last-child td{border-bottom:none;}
       </div>
     </div>
     <div class="form-actions">
-      <button class="btn btn-outline" onclick="closeModal('driveSettingsModal')">ยกเลิก</button>
-      <button class="btn btn-blue" onclick="saveDriveSettings()">💾 บันทึก</button>
+      <button type="button" class="btn btn-outline" onclick="closeModal('driveSettingsModal')">ยกเลิก</button>
+      <button type="button" class="btn btn-blue" onclick="saveDriveSettings()">💾 บันทึก</button>
     </div>
   </div>
 </div>
@@ -3667,28 +3667,33 @@ function openDriveSettingsModal(){
   document.getElementById('driveSettingsModal').classList.add('open');
 }
 
-async function saveDriveSettings(){
-  const gasUrl    = document.getElementById('drv_gasUrl').value.trim();
-  const folderId  = document.getElementById('drv_folderId').value.trim();
-  const folderUrl = document.getElementById('drv_folderUrl').value.trim();
-  // sync gas_url ไปด้วย (ใช้ช่องเดียวกับ Firebase settings)
-  if(gasUrl){ localStorage.setItem('gas_url', gasUrl); } else { localStorage.removeItem('gas_url'); }
-  if(folderId)  localStorage.setItem('drive_folder_id',  folderId);
-  if(folderUrl) localStorage.setItem('drive_folder_url', folderUrl);
+function saveDriveSettings(){
+  const gasUrl    = (document.getElementById('drv_gasUrl')?.value || '').trim();
+  let folderId    = (document.getElementById('drv_folderId')?.value || '').trim();
+  const folderUrl = (document.getElementById('drv_folderUrl')?.value || '').trim();
+  if(!folderId && folderUrl){
+    const m = folderUrl.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+    if(m) folderId = m[1];
+  }
+  // บันทึกใน localStorage ทันที
+  if(gasUrl) localStorage.setItem('gas_url', gasUrl); else localStorage.removeItem('gas_url');
+  if(folderId) localStorage.setItem('drive_folder_id', folderId); else localStorage.removeItem('drive_folder_id');
+  if(folderUrl) localStorage.setItem('drive_folder_url', folderUrl); else localStorage.removeItem('drive_folder_url');
   DRIVE_FOLDER_ID = folderId;
-  autoStepMeta.driveConfig = { gasUrl, folderId, folderUrl };
-  if(FB.url && FB.key){
-    try{
-      await fetch(`${FB.url}/${FB.node}/meta/driveConfig.json?auth=${FB.key}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(autoStepMeta.driveConfig)
-      });
-    }catch(e){ console.warn('saveDriveSettings meta warn:', e); }
+  if(typeof autoStepMeta === 'object' && autoStepMeta){
+    autoStepMeta.driveConfig = { gasUrl, folderId, folderUrl };
   }
   closeModal('driveSettingsModal');
-  showFbStatus('💾 บันทึกการตั้งค่า Drive แล้ว','green');
-  if(gasUrl) loadDocsFromDrive();
+  showFbStatus('💾 บันทึกการตั้งค่า Drive แล้ว', 'green');
+  // ซิงค์ขึ้น Firebase แบบไม่บล็อกหน้าจอ
+  if(FB.url && FB.key){
+    fetch(`${FB.url}/${FB.node}/meta/driveConfig.json?auth=${FB.key}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ gasUrl, folderId, folderUrl })
+    }).catch(e => console.warn('saveDriveSettings meta warn:', e));
+  }
+  if(gasUrl) loadDocsFromDrive(true);
 }
 
 async function testDriveConnection(){
